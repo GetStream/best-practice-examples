@@ -1,6 +1,8 @@
 
 # Marketplace Hidden Contact Detection
 
+![Marketplace Hidden Contact Detection](Moderation/MarketplaceHiddenContactDetection/marketplace_moderation.png)
+
 A SwiftUI marketplace where Stream Moderation catches sellers who try to move buyers off the platform by hiding contact details, such as emails, phone numbers, and addresses.
 
 - **Spelled-out numbers in chat and listings**, such as "zero four one two three four five six seven eight", are **masked** to `⚹⚹⚹⚹` before the other person sees them.
