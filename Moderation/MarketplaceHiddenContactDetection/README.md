@@ -1,7 +1,7 @@
 
 # Marketplace Hidden Contact Detection
 
-![Marketplace Hidden Contact Detection](/marketplace_moderation.png)
+![Marketplace Hidden Contact Detection](https://github.com/GetStream/best-practice-examples/blob/main/Moderation/MarketplaceHiddenContactDetection/marketplace_moderation.png)
 
 A SwiftUI marketplace where Stream Moderation catches sellers who try to move buyers off the platform by hiding contact details, such as emails, phone numbers, and addresses.
 
