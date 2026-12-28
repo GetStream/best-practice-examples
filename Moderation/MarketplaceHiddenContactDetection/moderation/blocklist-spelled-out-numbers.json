@@ -1,0 +1,9 @@
+{
+  "name": "contact_spelled_out_numbers",
+  "type": "regex",
+  "words": [
+    "(?i)((zero|oh|one|two|three|four|five|six|seven|eight|nine)\\W*){4,}",
+    "(?i)((\\d|zero|oh|one|two|three|four|five|six|seven|eight|nine)[\\s()+-]{0,2}){8,}",
+    "(?i)(double|triple)\\W+(zero|oh|one|two|three|four|five|six|seven|eight|nine)"
+  ]
+}

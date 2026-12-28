@@ -1,0 +1,8 @@
+.stream/
+build/
+xcuserdata/
+.DS_Store
+.agents/
+TestAssets/.*.json
+TestAssets/.*.txt
+TestAssets/.urls.*

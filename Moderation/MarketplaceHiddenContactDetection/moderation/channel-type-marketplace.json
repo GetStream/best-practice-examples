@@ -1,0 +1,16 @@
+{
+  "name": "marketplace",
+  "automod": "disabled",
+  "automod_behavior": "flag",
+  "max_message_length": 5000,
+  "uploads": true,
+  "reactions": true,
+  "replies": false,
+  "typing_events": false,
+  "read_events": false,
+  "connect_events": true,
+  "search": true,
+  "mutes": true,
+  "url_enrichment": false,
+  "polls": false
+}

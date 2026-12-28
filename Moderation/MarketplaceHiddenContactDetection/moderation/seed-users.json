@@ -1,0 +1,28 @@
+{
+  "users": {
+    "maya_seller": {
+      "id": "maya_seller",
+      "name": "Maya Chen",
+      "image": "https://randomuser.me/api/portraits/women/44.jpg",
+      "custom": { "marketplace_role": "seller", "location": "Mission District, SF", "member_since": "2021" }
+    },
+    "kofi_seller": {
+      "id": "kofi_seller",
+      "name": "Kofi Mensah",
+      "image": "https://randomuser.me/api/portraits/men/32.jpg",
+      "custom": { "marketplace_role": "seller", "location": "Oakland, CA", "member_since": "2024" }
+    },
+    "jordan_buyer": {
+      "id": "jordan_buyer",
+      "name": "Jordan Lee",
+      "image": "https://randomuser.me/api/portraits/men/46.jpg",
+      "custom": { "marketplace_role": "buyer", "location": "Berkeley, CA", "member_since": "2022" }
+    },
+    "amara_buyer": {
+      "id": "amara_buyer",
+      "name": "Amara Okafor",
+      "image": "https://randomuser.me/api/portraits/women/65.jpg",
+      "custom": { "marketplace_role": "buyer", "location": "San Jose, CA", "member_since": "2023" }
+    }
+  }
+}

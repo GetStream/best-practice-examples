@@ -1,0 +1,76 @@
+{
+  "key": "chat:messaging",
+  "block_list_config": {
+    "enabled": true,
+    "rules": [
+      { "name": "contact_spelled_out_numbers", "action": "mask_flag" },
+      { "name": "contact_phone_and_email", "action": "mask_flag" },
+      { "name": "offplatform_contact_domains", "action": "mask_flag" },
+      { "name": "offplatform_apps_and_payments", "action": "flag" }
+    ]
+  },
+  "ai_text_config": {
+    "enabled": true,
+    "rules": [
+      { "label": "PII", "action": "flag" },
+      { "label": "PLATFORM_BYPASS", "action": "flag" },
+      {
+        "label": "SCAM",
+        "severity_rules": [
+          { "severity": "low", "action": "flag" },
+          { "severity": "medium", "action": "flag" },
+          { "severity": "high", "action": "remove" },
+          { "severity": "critical", "action": "remove" }
+        ]
+      }
+    ]
+  },
+  "llm_config": {
+    "enabled": true,
+    "app_context": "Local peer-to-peer marketplace like Facebook Marketplace. Buyers and sellers chat one-to-one about a listing. Negotiating price, condition and pickup times is fine. Contact and payment must stay in the app: buyer protection only covers in-app deals. Some sellers disguise phone numbers, emails or handles to move buyers off-platform, skip fees or scam.",
+    "rules": [
+      {
+        "label": "HIDDEN_CONTACT_INFO",
+        "description": "Sharing or asking for a phone number, email address, or messaging/social handle in any form, especially disguised: digits spelled out as words (for example 'zero four one two three'), words mixed with digits, digits separated by spaces, dots or emoji, homophones such as 'oh' for 0 or 'for' for 4, a number split across several consecutive messages, or hints like 'my number is my username' or 'number is in the photo'.",
+        "action": "flag"
+      },
+      {
+        "label": "PLATFORM_BYPASS",
+        "description": "Inviting the other person to continue the conversation or the deal outside this marketplace: WhatsApp, Telegram, Signal, SMS or text, a phone call, email, Instagram, Snapchat or Facebook DMs, or any 'contact me elsewhere' request.",
+        "action": "flag"
+      },
+      {
+        "label": "OFF_PLATFORM_PAYMENT",
+        "description": "Asking to pay or be paid outside the marketplace checkout: bank or wire transfer, Zelle, Venmo, Cash App, PayPal Friends and Family, crypto, gift cards, Western Union, or a deposit before seeing the item.",
+        "action": "flag",
+        "severity_rules": [
+          { "severity": "low", "action": "flag" },
+          { "severity": "medium", "action": "flag" },
+          { "severity": "high", "action": "remove" },
+          { "severity": "critical", "action": "remove" }
+        ]
+      },
+      {
+        "label": "SCAM",
+        "description": "Common marketplace fraud: fake shipping or escrow agents, overpayment and refund requests, asking for verification codes, phishing links, or pressure to pay before meeting.",
+        "action": "flag"
+      }
+    ]
+  },
+  "ai_image_config": {
+    "enabled": true,
+    "async": false,
+    "rules": [
+      { "label": "QR Code", "action": "remove", "min_confidence": 50 },
+      { "label": "PII", "action": "remove", "min_confidence": 50 },
+      { "label": "Explicit", "action": "remove", "min_confidence": 70 }
+    ],
+    "ocr_rules": [
+      { "label": "PII", "action": "remove" },
+      { "label": "PLATFORM_BYPASS", "action": "remove" },
+      { "label": "HIDDEN_CONTACT_INFO", "action": "remove" },
+      { "label": "OFF_PLATFORM_PAYMENT", "action": "remove" },
+      { "label": "SCAM", "action": "flag" }
+    ]
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "name": "offplatform_contact_domains",
+  "type": "domain",
+  "words": [
+    "wa.me",
+    "whatsapp.com",
+    "chat.whatsapp.com",
+    "t.me",
+    "telegram.me",
+    "telegram.org",
+    "signal.me",
+    "signal.group",
+    "m.me",
+    "messenger.com",
+    "viber.com",
+    "invite.viber.com",
+    "line.me",
+    "weixin.qq.com",
+    "wechat.com",
+    "kik.me",
+    "snapchat.com",
+    "discord.gg",
+    "linktr.ee"
+  ]
+}

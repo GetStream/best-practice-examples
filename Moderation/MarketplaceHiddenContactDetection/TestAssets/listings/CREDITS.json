@@ -1,0 +1,51 @@
+{
+  "bike": {
+    "file": "bike.jpg",
+    "title": "File:Blue bicycle facing left in Boulevard Lascrosse.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Blue_bicycle_facing_left_in_Boulevard_Lascrosse.jpg",
+    "license": "CC BY 3.0",
+    "author": "PierreSelim"
+  },
+  "sofa": {
+    "file": "sofa.jpg",
+    "title": "File:Couch-furniture-living-room-sofa (24300293356).jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Couch-furniture-living-room-sofa_(24300293356).jpg",
+    "license": "CC0",
+    "author": "www.Pixel.la Free Stock Photos"
+  },
+  "mixer": {
+    "file": "mixer.jpg",
+    "title": "File:Red KitchenAid Artisan.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Red_KitchenAid_Artisan.jpg",
+    "license": "CC BY-SA 2.0",
+    "author": "BenFrantzDale"
+  },
+  "console": {
+    "file": "console.jpg",
+    "title": "File:Nintendo-Switch-Console-Docked-wJoyConRB.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Nintendo-Switch-Console-Docked-wJoyConRB.jpg",
+    "license": "Public domain",
+    "author": "Evan-Amos"
+  },
+  "chair": {
+    "file": "chair.jpg",
+    "title": "File:Take a seat (Unsplash).jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Take_a_seat_(Unsplash).jpg",
+    "license": "CC0",
+    "author": "Sabri Tuzcu sabrituzcu"
+  },
+  "phone": {
+    "file": "phone.jpg",
+    "title": "File:IPhone XR Product Red A1984 US version back.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:IPhone_XR_Product_Red_A1984_US_version_back.jpg",
+    "license": "CC BY-SA 4.0",
+    "author": "\u8305\u91ce\u3075\u305f\u3070"
+  },
+  "guitar": {
+    "file": "guitar.jpg",
+    "title": "File:Ibanez Artist noBG.png",
+    "source": "https://commons.wikimedia.org/wiki/File:Ibanez_Artist_noBG.png",
+    "license": "CC BY-SA 3.0",
+    "author": "NSX-Racer"
+  }
+}

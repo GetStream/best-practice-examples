@@ -1,0 +1,28 @@
+{
+  "name": "offplatform_apps_and_payments",
+  "type": "word",
+  "is_leet_check_enabled": true,
+  "is_confusable_folding_enabled": true,
+  "is_plural_check_enabled": false,
+  "words": [
+    "whatsapp",
+    "watsapp",
+    "whatsap",
+    "whatapp",
+    "watsap",
+    "wapp",
+    "telegram",
+    "telegrm",
+    "telegramm",
+    "viber",
+    "wechat",
+    "snapchat",
+    "kik",
+    "imessage",
+    "facetime",
+    "zelle",
+    "venmo",
+    "cashapp",
+    "westernunion"
+  ]
+}

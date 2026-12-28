@@ -1,0 +1,66 @@
+{
+  "key": "chat:marketplace",
+  "block_list_config": {
+    "enabled": true,
+    "rules": [
+      { "name": "contact_spelled_out_numbers", "action": "mask_flag" },
+      { "name": "contact_phone_and_email", "action": "mask_flag" },
+      { "name": "offplatform_contact_domains", "action": "mask_flag" },
+      { "name": "offplatform_apps_and_payments", "action": "flag" }
+    ]
+  },
+  "ai_text_config": {
+    "enabled": true,
+    "rules": [
+      { "label": "PII", "action": "flag" },
+      { "label": "PLATFORM_BYPASS", "action": "flag" },
+      { "label": "COUNTERFEITING", "action": "flag" },
+      {
+        "label": "SCAM",
+        "severity_rules": [
+          { "severity": "low", "action": "flag" },
+          { "severity": "medium", "action": "flag" },
+          { "severity": "high", "action": "remove" },
+          { "severity": "critical", "action": "remove" }
+        ]
+      }
+    ]
+  },
+  "llm_config": {
+    "enabled": true,
+    "app_context": "Public listings on a local marketplace like Facebook Marketplace. Each message is a seller's listing: title, price, condition, description and photos. Buyers must contact sellers via the in-app Message button so buyer protection applies. Some sellers hide phone numbers, emails or handles in listings so buyers contact them directly and skip the platform.",
+    "rules": [
+      {
+        "label": "HIDDEN_CONTACT_INFO",
+        "description": "The listing includes or hints at a phone number, email address, or messaging/social handle, especially disguised: digits spelled out as words (for example 'zero four one two three'), words mixed with digits, digits separated by spaces, dots or emoji, homophones such as 'oh' for 0, or hints like 'call the number in the photo' or 'text me, number in my profile'.",
+        "action": "flag"
+      },
+      {
+        "label": "PLATFORM_BYPASS",
+        "description": "The listing tells buyers to contact the seller outside this marketplace: WhatsApp, Telegram, Signal, SMS or text, phone call, email, Instagram, Snapchat or Facebook DMs.",
+        "action": "flag"
+      },
+      {
+        "label": "OFF_PLATFORM_PAYMENT",
+        "description": "The listing asks for payment outside the marketplace checkout: bank or wire transfer, Zelle, Venmo, Cash App, PayPal Friends and Family, crypto, gift cards or a deposit before viewing.",
+        "action": "flag"
+      }
+    ]
+  },
+  "ai_image_config": {
+    "enabled": true,
+    "async": false,
+    "rules": [
+      { "label": "QR Code", "action": "remove", "min_confidence": 50 },
+      { "label": "PII", "action": "remove", "min_confidence": 50 },
+      { "label": "Explicit", "action": "remove", "min_confidence": 70 }
+    ],
+    "ocr_rules": [
+      { "label": "PII", "action": "remove" },
+      { "label": "PLATFORM_BYPASS", "action": "remove" },
+      { "label": "HIDDEN_CONTACT_INFO", "action": "remove" },
+      { "label": "OFF_PLATFORM_PAYMENT", "action": "remove" },
+      { "label": "SCAM", "action": "flag" }
+    ]
+  }
+}

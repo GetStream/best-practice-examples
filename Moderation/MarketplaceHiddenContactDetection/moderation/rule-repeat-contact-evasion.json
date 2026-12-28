@@ -1,0 +1,45 @@
+{
+  "name": "repeat_contact_evasion",
+  "description": "Flag the account of a user who keeps trying to share contact details or move deals off the platform: 3 caught texts or 2 caught photos in 24 hours.",
+  "rule_type": "user",
+  "config_keys": ["chat:messaging", "chat:marketplace"],
+  "enabled": true,
+  "cooldown_period": "24h",
+  "logic": "OR",
+  "conditions": [
+    {
+      "type": "text_rule",
+      "text_rule_params": {
+        "blocklist_match": ["contact_spelled_out_numbers", "contact_phone_and_email", "offplatform_contact_domains"],
+        "threshold": 3,
+        "time_window": "24h"
+      }
+    },
+    {
+      "type": "text_rule",
+      "text_rule_params": {
+        "llm_harm_labels": {
+          "HIDDEN_CONTACT_INFO": "Phone numbers, emails or handles written in a disguised way, such as spelled-out digits, split across messages, or hinted at.",
+          "PLATFORM_BYPASS": "Asking the other person to continue the conversation on another app or by phone.",
+          "OFF_PLATFORM_PAYMENT": "Asking to pay or be paid outside the marketplace, such as by Zelle, Venmo, Cash App, wire or gift cards."
+        },
+        "threshold": 3,
+        "time_window": "24h"
+      }
+    },
+    {
+      "type": "image_rule",
+      "image_rule_params": {
+        "harm_labels": ["QR Code", "PII"],
+        "threshold": 2,
+        "time_window": "24h"
+      }
+    }
+  ],
+  "action": {
+    "type": "flag_user",
+    "flag_user_options": {
+      "reason": "Repeated attempts to share contact details or move buyers off the platform"
+    }
+  }
+}
